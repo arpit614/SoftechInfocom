@@ -11,7 +11,7 @@ npm run preview    # preview the production build
 ```
 
 ## Things to fill in before going live
-1. **Company details** — `src/config/site.js`: email, phone, address, website URL, and the policy effective date.
+1. **Company details** — `src/config/site.js`: the policy effective date is still a placeholder. Email, office addresses and the website URL are set there too.
 2. **Contact form** — create a free access key at https://web3forms.com using the company email,
    then copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY=...` (also add it as an env variable on your host).
 

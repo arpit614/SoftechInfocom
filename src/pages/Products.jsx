@@ -92,12 +92,11 @@ function ProductSection({ product: p, index }) {
 
           {hasPhones ? (
             <div className="lg:col-span-6 lg:col-start-7">
-              <h3 className="label">On a phone</h3>
+              <h3 className="label">Mobile Version</h3>
               <div className="mt-5 flex gap-4 overflow-x-auto pb-2">
                 {p.phones.map((ph) => (
                   <figure key={ph.src} className="shrink-0">
                     <PhoneShot product={p.id} src={ph.src} alt={ph.alt} className="h-[400px] w-auto" />
-                    <figcaption className="mt-3 text-sm text-muted">{ph.caption}</figcaption>
                   </figure>
                 ))}
               </div>

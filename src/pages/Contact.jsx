@@ -8,10 +8,9 @@ import { enquiryTopics } from '../data/content';
 
 const details = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'Phone', value: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}` },
-  { label: 'Address', value: site.address },
-  { label: 'Website', value: site.website, href: isPlaceholder(site.website) ? undefined : site.website },
-];
+  ...site.offices.map((o) => ({ label: o.city, value: o.address })),
+  { label: 'Website', value: site.website.replace(/^https?:\/\//, ''), href: site.website },
+].filter((d) => !isPlaceholder(d.value)); // rows still waiting for real details stay hidden
 
 export default function Contact() {
   const [topic, setTopic] = useState('');

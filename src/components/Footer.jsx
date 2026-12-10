@@ -45,10 +45,11 @@ export default function Footer() {
               <a href={`mailto:${site.email}`} className={link}>
                 {site.email}
               </a>
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className={link}>
-                {site.phone}
-              </a>
-              <p className="text-white/75">{site.address}</p>
+              {site.offices.map((o) => (
+                <p key={o.city} className="text-white/75">
+                  {o.address}
+                </p>
+              ))}
             </Column>
           </div>
         </div>

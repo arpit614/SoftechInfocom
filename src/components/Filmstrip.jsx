@@ -46,7 +46,7 @@ export default function Filmstrip() {
           <Link key={s.product + s.src} to={`/products#${s.product}`} className="group shrink-0 snap-start">
             <img
               src={`/products/${s.product}/${s.src}-${s.phone ? 600 : 1600}.webp`}
-              alt={`${nameOf[s.product]}: ${s.caption}`}
+              alt={`${nameOf[s.product]}: ${s.alt}`}
               width={s.phone ? 600 : 1600}
               height={s.phone ? 1298 : 1000}
               loading={i < 3 ? 'eager' : 'lazy'}
@@ -54,7 +54,8 @@ export default function Filmstrip() {
               className="block h-[240px] w-auto border border-rule bg-paper sm:h-[360px] lg:h-[440px]"
             />
             <p className="mt-3 text-sm text-muted">
-              <span className="font-semibold text-ink group-hover:text-blue">{nameOf[s.product]}</span> · {s.caption}
+              <span className="font-semibold text-ink group-hover:text-blue">{nameOf[s.product]}</span>
+              {s.note && ` · ${s.note}`}
             </p>
           </Link>
         ))}

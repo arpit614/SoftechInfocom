@@ -21,3 +21,6 @@ dist
 .DS_Store
 Thumbs.db
 *.log
+
+# Founder photos source (web versions are in public/team)
+/founders/

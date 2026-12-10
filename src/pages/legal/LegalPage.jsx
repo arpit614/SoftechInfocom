@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import { PageHeader, cx } from '../../components/ui';
 import { OPEN_COOKIE_SETTINGS } from '../../components/CookieConsent';
-import { site, legalLinks } from '../../config/site';
+import { site, legalLinks, isPlaceholder } from '../../config/site';
 import { legalPages } from '../../data/legal';
 import NotFound from '../NotFound';
 
@@ -30,7 +30,10 @@ export default function LegalPage({ slug }) {
     <>
       <Seo title={`${page.title} | Softech Infocom Pvt. Ltd.`} description={`${page.title} of Softech Infocom Pvt. Ltd.`} />
       <PageHeader label="Softech Infocom Pvt. Ltd." title={page.title}>
-        <p className="mt-8 font-mono text-sm text-muted">Effective Date: {site.legalEffectiveDate}</p>
+        {/* Hidden until a real date is set in src/config/site.js */}
+        {!isPlaceholder(site.legalEffectiveDate) && (
+          <p className="mt-8 font-mono text-sm text-muted">Effective Date: {site.legalEffectiveDate}</p>
+        )}
       </PageHeader>
 
       <section className="py-16 sm:py-20">
@@ -88,7 +91,12 @@ export default function LegalPage({ slug }) {
                         {site.email}
                       </a>
                     </span>
-                    {s.contact.address && <span className="mt-1 block">Address: {site.address}</span>}
+                    {s.contact.address &&
+                      site.offices.map((o) => (
+                        <span key={o.city} className="mt-1 block">
+                          Address: {o.address}
+                        </span>
+                      ))}
                   </address>
                 )}
               </div>

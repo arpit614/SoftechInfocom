@@ -47,13 +47,13 @@ export const products = [
   {
     id: 'samayo',
     name: 'Samayo',
-    kind: 'Astrology platform',
+    kind: 'AI-based astrology platform',
     status: 'live',
     summary:
-      'A digital astrology platform bringing personalised astrological insights and consultations to users through technology.',
+      'An AI-based digital astrology platform bringing personalised astrological insights and consultations to users through technology.',
     tagline: 'Your Journey. Your Stars. Your Samayo.',
     description: [
-      'Samayo is a digital astrology platform developed to make personalised astrological insights and consultations more accessible.',
+      'Samayo is an AI-based digital astrology platform developed to make personalised astrological insights and consultations more accessible.',
       'Combining traditional Vedic astrology concepts with a modern digital experience, Samayo helps users explore their birth charts, planetary placements, dashas, and personalised astrological interpretations.',
     ],
     featuresTitle: 'Key Features',
@@ -71,13 +71,13 @@ export const products = [
     urlLabel: 'www.samayo.in',
     cta: 'Visit Samayo',
     screens: [
-      { src: 'landing', label: 'Landing', alt: 'Samayo landing page: the headline "Read what time has planned for you" beside an animated model of the planets.' },
-      { src: 'reading', label: 'A reading', alt: 'Samayo answering the question "When will I change jobs?" with a reading and the reasoning behind it.' },
-      { src: 'astro-logic', label: 'Astro Logic', alt: 'Samayo Astro Logic screen listing questions the birth chart raises, grouped by career and relationships.' },
+      { src: 'landing', alt: 'Samayo landing page: the headline "Read what time has planned for you" beside an animated model of the planets.' },
+      { src: 'reading', alt: 'Samayo answering the question "When will I change jobs?" with a reading and the reasoning behind it.' },
+      { src: 'astro-logic', alt: 'Samayo Astro Logic screen listing questions the birth chart raises, grouped by career and relationships.' },
     ],
     phones: [
-      { src: 'birth-details', caption: 'Birth details', alt: 'Samayo on a phone: the form for name, date, time and place of birth.' },
-      { src: 'first-questions', caption: 'First questions', alt: 'Samayo on a phone: suggested first questions once the chart is ready.' },
+      { src: 'birth-details', alt: 'Samayo on a phone: the form for name, date, time and place of birth.' },
+      { src: 'first-questions', alt: 'Samayo on a phone: suggested first questions once the chart is ready.' },
     ],
   },
   {
@@ -103,16 +103,16 @@ export const products = [
     ],
     availability: 'Developed and currently used as an internal software solution.',
     screens: [
-      { src: 'home', label: 'Home', alt: 'Conversant home screen for an office head: who is in, who is not in yet, and requests waiting for approval.' },
-      { src: 'attendance', label: 'Attendance', alt: 'Conversant attendance register: one row per employee and one column per day of the month.' },
-      { src: 'leave', label: 'Leave', alt: 'Conversant leave calendar showing approved leave and requests waiting for a decision.' },
-      { src: 'payroll', label: 'Payroll', alt: 'Conversant payroll for a month: salary, unpaid days, deductions and net pay for each employee.' },
-      { src: 'payslip', label: 'Payslip', alt: 'A Conversant payslip showing pay, attendance and how unpaid days add up.' },
+      { src: 'home', alt: 'Conversant home screen for an office head: who is in, who is not in yet, and requests waiting for approval.' },
+      { src: 'attendance', alt: 'Conversant attendance register: one row per employee and one column per day of the month.' },
+      { src: 'leave', alt: 'Conversant leave calendar showing approved leave and requests waiting for a decision.' },
+      { src: 'payroll', alt: 'Conversant payroll for a month: salary, unpaid days, deductions and net pay for each employee.' },
+      { src: 'payslip', alt: 'A Conversant payslip showing pay, attendance and how unpaid days add up.' },
     ],
     phones: [
-      { src: 'phone-home', caption: 'Employee home', alt: 'Conversant on a phone: an employee’s day, punch-in time and on-time streak.' },
-      { src: 'phone-attendance', caption: 'My attendance', alt: 'Conversant on a phone: an employee’s attendance calendar for the month.' },
-      { src: 'phone-leave', caption: 'Apply for leave', alt: 'Conversant on a phone: the form to apply for leave.' },
+      { src: 'phone-home', alt: 'Conversant on a phone: an employee’s day, punch-in time and on-time streak.' },
+      { src: 'phone-attendance', alt: 'Conversant on a phone: an employee’s attendance calendar for the month.' },
+      { src: 'phone-leave', alt: 'Conversant on a phone: the form to apply for leave.' },
     ],
   },
   {
@@ -140,23 +140,24 @@ export const products = [
     availability: 'Currently under development.',
     screensNote: 'Design preview with sample figures. The product is under development and these screens may change.',
     screens: [
-      { src: 'overview', label: 'Overview', alt: 'Nivora design preview: a position statement listing investments, cash, receivables and payables, with a portfolio chart.' },
-      { src: 'holdings', label: 'Holdings', alt: 'Nivora design preview: a table of investment holdings with cost, market value, gain or loss and weight.' },
-      { src: 'sign-in', label: 'Sign in', alt: 'Nivora design preview: the sign-in screen, powered by Softech Infocom.' },
+      { src: 'overview', alt: 'Nivora design preview: a position statement listing investments, cash, receivables and payables, with a portfolio chart.' },
+      { src: 'holdings', alt: 'Nivora design preview: a table of investment holdings with cost, market value, gain or loss and weight.' },
+      { src: 'sign-in', alt: 'Nivora design preview: the sign-in screen, powered by Softech Infocom.' },
     ],
     phones: [],
   },
 ];
 
 // The strip of screens under the home page headline.
+// Each tile is captioned with the product name only. 'alt' describes the screen for screen readers.
 export const filmstrip = [
-  { product: 'samayo', src: 'landing', caption: 'Landing' },
-  { product: 'samayo', src: 'birth-details', caption: 'Birth details', phone: true },
-  { product: 'conversant', src: 'home', caption: 'Home, for an office head' },
-  { product: 'conversant', src: 'phone-home', caption: 'Employee home', phone: true },
-  { product: 'nivora', src: 'overview', caption: 'Overview, design preview' },
-  { product: 'conversant', src: 'payroll', caption: 'Payroll' },
-  { product: 'samayo', src: 'first-questions', caption: 'First questions', phone: true },
+  { product: 'samayo', src: 'landing', alt: 'landing page' },
+  { product: 'samayo', src: 'birth-details', alt: 'birth details form on a phone', phone: true },
+  { product: 'conversant', src: 'home', alt: 'home screen for an office head' },
+  { product: 'conversant', src: 'phone-home', alt: 'employee home screen on a phone', phone: true },
+  { product: 'nivora', src: 'overview', alt: 'overview screen, design preview', note: 'Design preview' },
+  { product: 'conversant', src: 'payroll', alt: 'monthly payroll screen' },
+  { product: 'samayo', src: 'first-questions', alt: 'suggested first questions on a phone', phone: true },
 ];
 
 export const whyUs = [
@@ -173,6 +174,28 @@ export const howWeWork = [
   { title: 'Develop', text: 'Build the solution using appropriate technologies.' },
   { title: 'Test', text: 'Evaluate functionality, usability, and performance.' },
   { title: 'Improve', text: 'Refine and evolve the solution as requirements change.' },
+];
+
+// Founder photos are in public/team/<photo>.webp
+export const founders = [
+  {
+    name: 'Bharat Malhotra',
+    photo: 'bharat-malhotra',
+    role: 'Chartered Accountant & Financial Strategist',
+    bio: [
+      '10+ years spanning taxation, risk advisory, due diligence, and financial controllership with LG Electronics & HT Media.',
+      'Advised Jindal Poly, Jubilant Foods, Motherson Sumi on strategic financial planning. Active in HNI wealth management and invests in high-potential ventures including Kati Patang, Youwe Cars, Sabal EV.',
+    ],
+  },
+  {
+    name: 'Stutii Malhotra',
+    photo: 'stutii-malhotra',
+    role: 'Wealth Management & Astrology Expert',
+    bio: [
+      '14+ years across astrology, wealth management, assurance, and financial advisory. Leadership role at SBM Management Consulting for Kotak Securities franchise.',
+      "Expertise in portfolio management, due diligence, and accounting. At SM Astro, strengthened the platform's knowledge pool with her rare blend of domain knowledge and analytical rigor.",
+    ],
+  },
 ];
 
 export const coreValues = [

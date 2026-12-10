@@ -10,11 +10,13 @@ export const site = {
   description:
     'Developing innovative digital products and software solutions that simplify processes and empower businesses.',
 
-  // TODO: replace placeholders with official details
-  email: '[Official Company Email]',
-  phone: '[Official Contact Number]',
-  address: '[Registered Office Address]',
-  website: '[Official Website URL]',
+  email: 'info@softechinfocom.com',
+  offices: [
+    { city: 'New Delhi', address: '2/39, Subhash Nagar, New Delhi - 110027' },
+    { city: 'Noida', address: 'Suite B2, 5th Floor, Sovereign Capital Gate, FC-12, Sector-16A, Film City, Noida - 201301' },
+  ],
+
+  website: 'https://softechinfocom.com',
 
   // Effective date shown on all policy pages
   legalEffectiveDate: '[Insert Date]',
