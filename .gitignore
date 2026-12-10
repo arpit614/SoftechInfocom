@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules
+dist
+
+# Local settings and secrets
+.env
+.env.local
+.env.*.local
+.vercel
+
+# Original source material. Not needed to build the site:
+# the web-ready versions are committed under public/.
+/Hr-app/
+/samayo-showcase/
+/nivora-design/
+/softech_logo_premium.gif
+/WhatsApp Image*.jpeg
+/conversant-logo.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log

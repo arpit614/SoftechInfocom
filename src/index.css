@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/*
+  Softech Infocom — visual system
+  White paper, navy ink, one blue. Hairline rules instead of boxes,
+  square corners, and real product screens as the only imagery.
+*/
+@theme {
+  --font-sans: 'Mona Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  --color-ink: #0b1b3f; /* headings, rules, buttons */
+  --color-body: #2c3a5c; /* running text */
+  --color-muted: #55607a; /* labels, captions */
+  --color-blue: #0b5fd6; /* the single accent — links and hover */
+  --color-rule: #d9dfea; /* hairlines */
+  --color-paper: #f4f6f9; /* alternate section ground */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-ink text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue;
+  }
+}
+
+/* Page gutter */
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+/* Headline voice: Mona Sans, slightly expanded — echoes the wide letters of the logo */
+@utility display {
+  font-stretch: 112%;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/* Small uppercase label */
+@utility label {
+  @apply text-muted;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Left edge lines up with the page gutter; content may run off the right edge */
+@utility bleed-right {
+  padding-left: max(1.25rem, calc((100vw - 80rem) / 2 + 2rem));
+  padding-right: 1.25rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Long-form legal text */
+.prose-legal h2 {
+  @apply mt-12 mb-4 scroll-mt-28 text-2xl font-semibold;
+}
+.prose-legal h3 {
+  @apply mt-6 mb-2 text-base font-semibold;
+}
+.prose-legal p {
+  @apply mb-4;
+}
+.prose-legal ul {
+  @apply mb-5 border-t border-rule;
+}
+.prose-legal li {
+  @apply border-b border-rule py-2.5;
+}
+
+/* Logo intro */
+.intro {
+  transition: opacity 0.5s ease;
+}
+.intro[data-leaving='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
